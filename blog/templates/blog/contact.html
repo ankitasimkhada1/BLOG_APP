@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>📞 Contact Shanker Dev Campus</h1>
+        <nav>
+            <a href="{% url 'index' %}">Back to Blog</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="courses">
+            <h2>Courses Offered:</h2>
+            <ul>
+                <li>BBA: 90 seats</li>
+                <li>BIM: 60 seats</li>
+                <li>BBA-Finance: 80 seats</li>
+            </ul>
+        </section>
+
+        <section class="contact-form">
+            <h2>Send Us a Message</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Submit</button>
+            </form>
+
+            {% if success %}
+                <p class="success-msg">✅ Thank you for your message!</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
